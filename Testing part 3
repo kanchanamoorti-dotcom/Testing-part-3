@@ -1,0 +1,68 @@
+Create groups for Functional and Non-functional and run only functional group using testng.xml
+package Exercise;
+
+import org.testng.Assert;
+import org.testng.annotations.Test;
+
+public class GroupingTest {
+	@Test (groups ="functional")
+	public void testrun1() {
+		System.out.println(" Group Functional 1");
+	}
+	
+	@Test (groups = "functional")
+	public void testrun2() {
+		System.out.println("Group Functional 2");
+	}
+	
+	@Test (groups= "non-functional")
+	public void testrun3() {
+		System.out.println("Group Non-Functiona 1l");
+	}
+	
+	@Test (groups= "non-functional")
+	public void testrun4() {
+		System.out.println("Group Non-Functional 2");
+}}
+
+
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE suite SYSTEM "https://testng.org/testng-1.0.dtd">
+<suite name="Suite">
+  <test thread-count="5" name="Test">
+  <groups>
+  <run>
+  <include name="functional"/>
+  </run></groups>
+  <classes>
+    <class name="Exercise.GroupingTest"/> 
+    </classes>
+  </test> <!-- Test -->
+</suite> <!-- Suite -->
+--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+
+Set dependsonmethods for test and execute
+package Exercise;
+import org.testng.annotations.Test;
+public class DependsOn {
+	@Test
+    public void login() {
+        System.out.println("Login successful");
+    }
+
+    @Test(dependsOnMethods = {"login"})
+    public void searchProduct() {
+        System.out.println("Product searched");
+    }
+
+    @Test(dependsOnMethods = {"searchProduct"})
+    public void addToCart() {
+        System.out.println("Product added to cart");
+    }
+
+    @Test(dependsOnMethods = {"addToCart"})
+    public void checkout() {
+        System.out.println("Checkout completed");
+    }
+}
+	
